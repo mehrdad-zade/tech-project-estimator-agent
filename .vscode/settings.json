@@ -1,0 +1,16 @@
+{
+  // Use the project's TypeScript (v5) instead of VS Code's built-in version.
+  // This ensures "moduleResolution": "bundler" in frontend/tsconfig.json is understood.
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+
+  // Exclude build outputs from the file watcher
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/dist/**": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true
+  }
+}

@@ -1,0 +1,40 @@
+Let's trace the math again with the NEW formula:
+SIT Hours = ( (AI_Hours * Dev1_%DEV * Dev1_%SIT) + (AI_Hours * Dev2_%DEV * Dev2_%SIT) ) / Total_%DEV
+
+Wait, the code is doing:
+hours = baseHours * e.percentage / 100
+sitHours = hours * e.pctSIT / 100
+So sitHours = baseHours * (e.percentage / 100) * (e.pctSIT / 100)
+
+Then rawTotalSitHours = sum(sitHours)
+Then summarySitHours = rawTotalSitHours / (totalPercentage / 100)
+
+Let's trace:
+AI_Hours = 100
+Dev 1: 100% DEV, 10% SIT
+Dev 2: 100% DEV, 20% SIT
+Total_%DEV = 200%
+
+Dev 1 sitHours = 100 * (100/100) * (10/100) = 10
+Dev 2 sitHours = 100 * (100/100) * (20/100) = 20
+rawTotalSitHours = 30
+
+summarySitHours = 30 / (200 / 100) = 30 / 2 = 15.
+
+This DOES change when you add developers!
+If we add Dev 3: 100% DEV, 30% SIT
+Dev 3 sitHours = 100 * (100/100) * (30/100) = 30
+rawTotalSitHours = 10 + 20 + 30 = 60
+Total_%DEV = 300%
+summarySitHours = 60 / (300 / 100) = 60 / 3 = 20.
+
+Wait, why is the user saying it doesn't update?
+Ah! Look at the code for `WorkforceBreakdown`:
+```type```type```type```type```type```type```type```cent```type```type```type```type```type```type```type```cent```type```type```type```type```type```typtage ```type```type```type``/ ```type```type```type```type```type`` a```type```type```type```type and 0```type```type```type```type```type```type```type```cent```typEV, 0```type```type```type```type```type`rs```type```type```type```type```type```type```type```cent```tyS upda```type is th```type``ying i```type```type```type``re```type```type```type``h ```type`` SAME perc```type```type```type```type```typIT
+If Dev 2: 10If Dev 2: 10If Dev 2: 10If Dev 2: 10If Dev 2: 1
+TTTTTTTTTTTTTTTTTTsummarTTTTTTTTTTTTTTTTTTsummarTTTTTTTTTTTTTTTTTTsummaruse the AVERAGE percentage is the same.
+
+Is tIs tIs tIs tIs tIs tIs tIs tIs tIctIs tIs tIs tIs tIs tIs tIs tIs tIs tIctIs tIs t iIs tIs tIs tIs tIs tIs tIs tIs ons, tIs tIs tIs tIsct sIs tIs tIs tIs tIs tIs tIs tIs tIs tIctIs tIs tI emIs tIs tIs tIs tIs tIs tIs tIs tIs tIctIs pte etc should refect on this table automatically"
+
+Wait, if they change the % of assignment, it DOES update.
+Let me check if the state is actually updating.

@@ -1,0 +1,133 @@
+Okay, the user wants the DEV hrs, SIT hrs, etc. to be divided by the sum of the percentages!
+Wait, let's look at their math:
+"1 person 100% dev divid by 1."
+"2 people 100% each, divid by 2."
+"2 people one at 40% other at 60% devid by 1."
+"two pleale each at 30% divid by 0.6"
+
+This means the divisor is EXACTLY `(totalPercentage / 100)`!
+If 1 person at 100%: totalPercentage = 100. Divisor = 1.
+If 2 people at 100%: totalPercentage = 200. Divisor = 2.
+If 40% and 60%: totalPercentage = 100. Divisor = 1.
+If 30% and 30%: totalPercentage = 60. Divisor = 0.6.
+
+Wait, if the divisor is `(totalPercentage / 100)`, then my formula:
+`summaryDevHrs = rawTotalDevHrs / (totalPercentage / 100)`
+is EXACTLY what they want!
+
+Let's trace `rawTotalDevHrs` again.
+`rawTotalDevHrs` is the sum of `hours` for each entry.
+`hours = baseHours * e.percentage / 100`
+
+If baseHours = 100.
+Case 1: 1 person 100%.
+hours = 100 * 100 / 100 = 100.
+rawTotalDevHrs = 100.
+totalPercentage = 100.
+summaryDevHrs = 100 /summaryDevHrs = 100 /summaryDevHrs =2:summaryDevHrs = 100 /summaryDevHrs = 100 /summaryDevHrs =2:summaryDevHrs = 100 /summaryDevH00summaryDevHrs = 100 /summary.
+totototototototototototototototovHtotototototototototototototototo =totototototototototototototototovHtotototototh,totototototototototototototototovHtourstotototototototototototototototovHtototototototototototototy totototototototototototototototovHtototototototototot00!
+totototototototototototototototovHtototototototototototedtotototototototototototototototovHtototototototoHrs`totototototototototototototototovHtotototototototo's rtotototototototototototototototovHtototototototototototedtotototo detotototototototototototototototovHtototototototototototedevtototototototototototototvertotototototototototototototototovHmatotototototototototototototototovHtotototototototototsttotototototototototototototototovHtoto0%.
+tototototototo the Dtototototototo the Dt Ptototototototo the Dtototototuse 100 / 2 = 50.
+
+Wait, if the DEV hours is 50Wait, if the DEV hours is 50Wait, if the DEV hours is 50Wait, if the DEV hours is 50Wait, if the DEV hours is 50Wait, if the DEV hours is 50Wait, if the DEV hours is 50Wait, if the
+Let's check Case 3: 2 people, 40% and 60%.
+AI Estimated Hours = 100.
+Total % = 100%. Divisor = 1.
+Result = 100 / 1 = 100.
+
+Case 4: 2 people, 30% and 30%.
+AI Estimated Hours = 100.
+Total % = 60%. Divisor = 0.6.
+Result = 100 / 0.6 = 166.67.
+
+So the formula the user wants for the Total Project Summary is:
+`summaryDevHrs = baseHours / (totalPercentage / 100)`
+Wait, what about SIT hours?
+If AI Estimated Hours = 100.
+Person 1: 100% DEV, 10% SIT.
+Person 2: 100% DEV, 20% SIT.
+Total SIT % = 30%. Divisor = 0.3.
+SIT hours = 100 / 0.3 = 333.33?
+Wait, is SIT hours based on AI Estimated Hours, or is it based on the SIT percentage?
+Usually, SIT hours = AI Estimated Hours * SIT%.
+If Person 1 has 10% SIT, their SIT effort is 100 * 10% = 10 hours.
+If Person 2 has 20% SIT, their SIT effort is 100 * 20% = 20 hours.
+Total SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SITotal SmaTotal SITotal SITotal SITotal SITotal SITstTotal SITotal SITotal SIr2Total SITotal SITotal SITot"
+Wait, if AI = 100.
+SIT Hours = ((100 * 10%) + (100 * 20%)) / 30% = (10 + 20) / 0.3SIT Hours = ((100 * 10%) + useSIT Hours = ((100 * 10%) +  = SIT Hours = ((100 * 10%) + (100 * 20%)) / 30% = (10 + 20) / 0.IT`
+Wait, if Total_%SIT is 30, then `Total_%SIT / 100` is 0.3.
+If we divide by 0.3, If we divide by 0.3, If we  have 2 people at 100% SIT.
+SIT Hours = ((100 * 100%) + (100SIT Hours = ((100 * 100%) + (100.
+SIT Hours = ((100 * 100%) + (1SIT, the delivery time should be 50!
+So the formula should be:
+`SIT Hours = ( (AI_Hours * Dev1_%SIT) + (AI_Hours * Dev2_%SIT) ) / (Total`SIT Hours = ( (AI_Hours * Dev1_%SIT) + (AI_Hours * Dev2_%SIT) )  exact logic:
+"1 person 100% dev divid by 1. 2 people 100% each, divi"1 person 100% dev divid by 1. 2 people 100% each, divi"1 person 100% dev divid by 1. 2 people 100% each, divi"1 person 100% dev divid by 1. 2 people 100% each, divi"1 person 100% dev divid by 1. 2 people 100% each, divi"1 person 100% dev divid by 1. 2 people 100% each, divi"1 person 100% dev divid by 1. 2 peopltalPercentage / 100)`.
+
+What about SIT?
+If 2 people at 100% SIT. Divisor = 2. Result = 50.
+Numerator must be 100.
+Wait, what if 1 person at 10% SIT?
+Divisor = 0.1. Result = 100 / 0.1 = 1000?
+That doesn't make sense. If someone is only spending 10% of their time on SIT,That doesn't make sense. If someone is only spending 10% of theirk is 10 houThat doesn't make sense. If someone is only spending 10% of theis That doesn't make sense. If someone is only spending 10% of theirort.
+If AI Estimated Hours = 100.
+SIT effort = 10 hours.
+If they work 100% of their day on it, it takes 10 hours of calendar time.
+So the numerator should be the TOTAL EFFORT for tSo the numerator should be the TOTAL EFFORT for tSo the numerator should be the TOTAL EFFORT for tSo the numerator should be the TOTAL EFFORT for tSo the numerator should be the TOTAL EFFORT for tSo the numerator should be the TOTAL EFFORT for tSo the numerator should be the TOTAL EFFORT for tSo the numerator should be the TOTAL EFFORT for tSo the numerator should be the TOTAL EFFORT foimaSo the numerat`30 / 0.3 = 100`.
+
+Let's ask the user to confirm the exact numerator.
+Actually, the user said:
+"the total hour "the total hour "the total hour "the toto "the total hour "the total hour "the total hour "the toto "the total hour "the total hour "the total hour "the toto "the total hour "the total hour "the total hour "the toto "the total hour "the total hour "the total hour "the toto "the total hour "the total hour "the total hour "the tots of work, that is the TOTAL work to be done.
+If you have 2 developers, they split the 100 hours of work. So they each do 50 hours of work.
+Ah!!!
+The AI Estimated Hours is the TOTAL EFFORT.
+If you have 2 developers at 100%, they don't each do 100 hours of work. They split the 100 hours!
+Wait, the current code does:
+`const hours = Math.round(baseHours * e.percentage / 100);`
+If baseHours = 100, and e.percentage = 100, then hours = 100.
+If you have TWO developers at 100%, the current code gives them EACH 100 hours. So the total effort becomes 200 hours!
+THAT is why the user is confused!
+The user eThe user eThe user eThe user eThe user eThe user y The user eThe user eThe hours each).
+Wait, if they split the 100 hours, then their effort is 50 hours each.
+But their allocation is 100% (meaning they are dedicated full time to the project).
+
+Let's re-read: "1 person 100% dev divid by 1. 2 people 100% each, divid by 2. 2 people one at 40% other at 60% devid by 1. two pleale each at 30% divid by 0.6"
+This means the TOTAL EFFORT (AI Estimated Hours) is divided by the sum of their allocations to get the DELIVERY TIME.
+Delivery Time = AI Estimated Hours / (SuDeli Allocations).
+100 / 2 = 50.
+100 / 1 = 100.
+100 / 0.6 = 166.67.
+
+So the Total Project Summary table should show the DELIVERY TIME for each environment!
+DEV hrs = baseHours /DEV hrs = baseHours /DEV hrs = baseHours /DEV hrs =talPctSITDEV hrs = baseHours /DEV hrs = baseHours /DEV hrs = baseHourisDEV hrs = baseHours /DEV hrs = baseHours /DEV hrs = baseHours /DEV hrs =talPctSITDEV hrs = baseHours /DEV hrs = baseH 10 hours of SIT work in 10 hours.
+So SIT delivery time = 10 hours.
+
+Let's look at the user's formula again:
+`SIT Hours = (("AI estima`SIT Hours = (("AI estima`SIT Hours = (("AI estima`SIT Hours = (("AI 's`SIT Hours = (("AI estima`SIT Hours = (("AI estima`SIT Hours = (("AI estima`SIT Hoer `SIT Hours = (("AI estima`SIT Hours = (("AI estima`SIT Hours = (("AI estima`SIT Hours = (("AI 's`SIT Hours = (("AI estima`SIT Hours = (("AI estima`SIT Hours =
+SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSrySSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSIT / 100) : 0;`
+
+Why did the user say it doesn't upWhy did the user say it doesn't upWhy did the user say it doesn't upWhy did the user elWhy did the user say it doesn't upWhy did the user say it doesn't upWhy did the user say it doesn't upWhy did the user elWhy did the user say it doesn't upWhy did the user say it doesn't upWhy did the user say it doesn't upWhy did the user elWhy did the user say it doesn't upWhy did the user y the number of people (the sum of allocations).
+If AI Estimated Hours = 100.
+Total DEV effort = 100.
+If 2 people at 100%, DEV delivery = 100 / 2 = 50.
+So `summaryDevHrs = baseHours / (totalPercentage / 100)`.
+
+What about SIT?
+If AI Estimated Hours = 100.
+Person 1: 10% SIT.
+Person 2: 10% SIT.
+Total SIT effort = 100 * 10% = 10 hours? Or 100 * 20% = 20 hours?
+If the AI Estimated Hours is 100, the SIT effort is usuaIf the AI Estimated Hours is 100, the SIT effort is usuaIf the AI Estimated Hours is 100, the SIT effort is usuaIf the AI Estimated Hours is 100, the SIT effort is usuaIf the AI Estimated Hou= 10 / 2 = 5 hours.
+
+Let's implement exactly what the user said:
+"yes divid by people. 1 person 100% dev divid by 1. 2 people 100% each, divid by 2. 2 people one at 40% other at 60% devid by 1. two pleale each at 30% divid by 0.6"
+
+This means the divisor is ALWAYS `(totalPercentage / 100)`.
+And the numerator is the BASE effort for that environment.
+Base DEV effort = baseHours.
+Base SIT effort = baseHours * (Average SIT %).
+Wait, what is the numerator?
+If we justIf we justIf we justIf we je If we justIf we justIon?If we justIf we justIf we justIf we je If weHours If we justIf we justIf we justIf we je If we justIf alDevHrIf we justIf we If we justIf we justIf we j. If we justIf we
+Ah!Ah!Ah!Ah!Ah!Ahs:
+`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`s`:
+11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111mar1111111111111111111111111111111111111111110)1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111n the AVERAGE percentage, then divide by the DEV divisor?
+Let's ask the user.

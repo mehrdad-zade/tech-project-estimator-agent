@@ -1,0 +1,20 @@
+Let's trace the math for SIT hours.
+If AI Estimated Hours = 100.
+Dev 1: 100% DEV, 10% SIT.
+Dev 2: 100% DEV, 20% SIT.
+
+In the UI, each developer's SIT effort is calculated as:
+Dev 1 SIT effort = (100 * 100%) * 10% = 10 hours.
+Dev 2 SIT effort = (100 * 100%) * 20% = 20 hours.
+Total SIT effort = 30 hours.
+
+If we use the formula I just put in:
+`summarySitHours = (baseHours * totalPctSIT) / totalPercentage`
+`summarySitHours = (100 * 30%) / 200% = 30 / 2 = 15 hours.`
+
+If the user says 15 is incorrect, what do they expect it to be?
+Do they expect it to be 30? (The total effort)
+Do they expect it to be 100? (If we divide by totalPctSIT, 30 / 0.3 = 100)
+Do they expect it to be something else?
+
+Let's ask them directly.

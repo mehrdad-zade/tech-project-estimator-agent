@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-600;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-gray-900 border border-gray-800 rounded-xl p-6;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-gray-100 mb-4 flex items-center gap-2;
+  }
+
+  .badge-small {
+    @apply px-2 py-0.5 rounded text-xs font-medium bg-blue-900/50 text-blue-300 border border-blue-800/50;
+  }
+
+  .badge-medium {
+    @apply px-2 py-0.5 rounded text-xs font-medium bg-yellow-900/50 text-yellow-300 border border-yellow-800/50;
+  }
+
+  .badge-large {
+    @apply px-2 py-0.5 rounded text-xs font-medium bg-red-900/50 text-red-300 border border-red-800/50;
+  }
+
+  .prose-dark {
+    @apply text-gray-300 leading-7 text-sm;
+  }
+
+  /* Headings */
+  .prose-dark h1 {
+    @apply text-2xl font-bold text-gray-50 mt-0 mb-3 pb-3 border-b border-gray-700 tracking-tight;
+  }
+  .prose-dark h2 {
+    @apply text-lg font-semibold text-gray-100 mt-8 mb-3 pb-2 border-b border-gray-800 tracking-tight;
+  }
+  .prose-dark h3 {
+    @apply text-base font-semibold text-gray-200 mt-5 mb-2;
+  }
+  .prose-dark h4 { @apply text-sm font-semibold text-gray-300 mt-4 mb-1; }
+
+  /* Body text */
+  .prose-dark p { @apply mb-3 text-gray-300 leading-7; }
+  .prose-dark ul { @apply list-disc pl-5 mb-3 space-y-1.5; }
+  .prose-dark ol { @apply list-decimal pl-5 mb-3 space-y-1.5; }
+  .prose-dark li { @apply text-gray-300 leading-6; }
+
+  /* Inline code & blocks */
+  .prose-dark code { @apply font-mono text-xs bg-gray-800 text-brand-300 px-1.5 py-0.5 rounded; }
+  .prose-dark pre { @apply bg-gray-800/80 border border-gray-700 p-4 rounded-lg overflow-x-auto mb-4; }
+  .prose-dark pre code { @apply bg-transparent p-0 text-gray-200 text-xs; }
+
+  /* Blockquote — used for timestamps in logs */
+  .prose-dark blockquote {
+    @apply border-l-2 border-gray-700 pl-4 text-gray-500 text-xs italic mb-2 not-italic;
+  }
+
+  /* Strong / em */
+  .prose-dark strong { @apply font-semibold text-gray-100; }
+  .prose-dark em { @apply text-gray-400 italic; }
+
+  /* Links */
+  .prose-dark a { @apply text-brand-400 hover:text-brand-300 underline; }
+
+  /* Tables */
+  .prose-dark table { @apply w-full border-collapse mb-4 text-sm; }
+  .prose-dark th {
+    @apply text-left px-3 py-2 bg-gray-800 text-gray-200 font-semibold border border-gray-700 text-xs uppercase tracking-wide;
+  }
+  .prose-dark td { @apply px-3 py-2 border border-gray-700 text-gray-300 align-top; }
+  .prose-dark tr:nth-child(even) td { @apply bg-gray-800/40; }
+  .prose-dark tr:hover td { @apply bg-gray-800/70; }
+
+  /* Section separator */
+  .prose-dark hr {
+    @apply border-none my-6;
+    border-top: 1px solid theme('colors.gray.800');
+  }
+}
+
+/* Mermaid diagram customization */
+.mermaid-container svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Chat message animations */
+.chat-message {
+  animation: slideUp 0.2s ease-out;
+}
+
+/* Tab active indicator */
+.tab-active {
+  @apply relative;
+}
+.tab-active::after {
+  content: '';
+  @apply absolute bottom-0 left-0 right-0 h-0.5 bg-brand-500 rounded-full;
+}

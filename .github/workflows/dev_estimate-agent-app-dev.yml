@@ -1,0 +1,126 @@
+# Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
+# More GitHub Actions for Azure: https://github.com/Azure/actions
+
+name: Build and deploy Node.js app to Azure Web App - estimate-agent-app-dev
+
+on:
+  push:
+    branches:
+      - dev
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js version
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+          cache: 'npm'
+
+      # @rollup/rollup-linux-x64-gnu is declared in frontend/package.json
+      # optionalDependencies and will be installed automatically on Linux (glibc).
+      - name: Install all dependencies
+        run: npm install
+
+      # Compile backend (tsc) and bundle frontend (vite build)
+      - name: Build frontend and backend
+        run: npm run build
+
+      # Swap to production-only deps to keep the deployment artifact lean
+      - name: Prune to production dependencies
+        run: npm install --omit=dev
+
+      # Stage only what App Service needs to run.
+      # Directory layout must match what the server expects at runtime:
+      #
+      #   wwwroot/
+      #   ├── backend/
+      #   │   ├── dist/index.js       ← startup: node backend/dist/index.js
+      #   │   └── node_modules/       ← @azure/storage-blob (workspace-pinned)
+      #   ├── frontend/
+      #   │   └── dist/               ← served as static files by Express
+      #   │       └── index.html
+      #   ├── node_modules/           ← hoisted production deps
+      #   └── package.json
+      #
+      # In index.js: __dirname = .../backend/dist
+      #   path.join(__dirname, '..', '..', 'frontend', 'dist')
+      #   = .../frontend/dist  ✓
+      - name: Stage deployment package
+        run: |
+          mkdir -p dist_pkg/backend dist_pkg/frontend
+          cp -r backend/dist          dist_pkg/backend/dist
+          cp -r frontend/dist         dist_pkg/frontend/dist
+          cp -r node_modules          dist_pkg/node_modules
+          
+          # Remove the build script and workspaces so Azure Oryx doesn't try to rebuild the app
+          jq 'del(.scripts.build, .workspaces)' package.json > dist_pkg/package.json
+          
+          # Disable Oryx build in Azure App Service since we already built it
+          echo "[config]" > dist_pkg/.deployment
+          echo "SCM_DO_BUILD_DURING_DEPLOYMENT=false" >> dist_pkg/.deployment
+          
+          # workspace-pinned production dep (@azure/storage-blob)
+          if [ -d backend/node_modules ]; then
+            cp -r backend/node_modules dist_pkg/backend/node_modules
+          fi
+
+      - name: Upload artifact for deployment job
+        uses: actions/upload-artifact@v4
+        with:
+          name: node-app
+          path: dist_pkg
+          if-no-files-found: error
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Download artifact from build job
+        uses: actions/download-artifact@v4
+        with:
+          name: node-app
+
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID }}
+
+      - name: Disable Oryx build in Azure App Service
+        run: |
+          az webapp config appsettings set \
+            --name estimate-agent-app-dev \
+            --resource-group x_estimate_agent_dev \
+            --settings SCM_DO_BUILD_DURING_DEPLOYMENT=false
+
+      - name: Deploy to Azure Web App
+        id: deploy-to-webapp
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: 'estimate-agent-app-dev'
+          slot-name: 'Production'
+          package: .
+          clean: true
+
+      # Set the startup command AFTER deployment so the SCM container restart
+      # triggered by this config change doesn't interrupt the zip extraction.
+      - name: Set App Service startup command
+        run: |
+          az webapp config set \
+            --name estimate-agent-app-dev \
+            --resource-group x_estimate_agent_dev \
+            --startup-file "node backend/dist/index.js"
+          

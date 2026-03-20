@@ -1,0 +1,20 @@
+Let's trace the math for SIT Hours using the formula you provided:
+SIT Hours = ( (AI_Hours * Dev1_%SIT) + (AI_Hours * Dev2_%SIT) ) / Total_%SIT
+
+If AI_Hours = 100:
+Dev 1: 10% SIT
+Dev 2: 20% SIT
+Total_%SIT = 30%
+
+SIT Hours = ( (100 * 10) + (100 * 20) ) / 30
+SIT Hours = ( 1000 + 2000 ) / 30
+SIT Hours = 3000 / 30
+SIT Hours = 100
+
+Notice that the result is exactly 100 (the AI Estimated Hours). 
+Because `AI_Hours` is in every term of the numerator, it factors out:
+SIT Hours = AI_Hours * (Dev1_%SIT + Dev2_%SIT) / Total_%SIT
+Since (Dev1_%SIT + Dev2_%SIT) IS Total_%SIT, they cancel out!
+SIT Hours = AI_Hours * (Total_%SIT) / Total_%SIT = AI_Hours
+
+This is why the table never updates when you add developers or change percentages—the math always cancels out to the base AI Estimated Hours.
